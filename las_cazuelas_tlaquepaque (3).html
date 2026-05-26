@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Las Cazuelas Tlaquepaque – Desayunos con sabor tapatío</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --terracota: #7B2D00; --terracota-dark: #5C1F00;
+      --gold: #E8A020; --gold-dark: #B87A10;
+      --cream: #FDF6EE; --brown-text: #3D1500; --gray-text: #6B5B50;
+      --border: rgba(123,45,0,0.12);
+      --fb: #1877F2; --wa: #25D366;
+      --pink: #C0396A;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--brown-text); line-height: 1.7; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: var(--terracota-dark); display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-fb { background: var(--fb) !important; color: #fff !important; padding: 5px 12px; border-radius: 6px; font-size: 13px !important; }
+
+    /* FLOATING */
+    .float-btns { position: fixed; bottom: 24px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 12px; }
+    .float-btn { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,0.25); transition: transform 0.15s; }
+    .float-btn:hover { transform: scale(1.1); }
+    .float-wa { background: var(--wa); }
+    .float-fb { background: var(--fb); }
+    .float-call { background: var(--terracota); }
+
+    /* HERO */
+    .hero { background: var(--terracota); background-image: radial-gradient(ellipse at 20% 50%, rgba(232,160,32,0.13) 0%, transparent 60%); color: #fff; padding: 5rem 2rem 4rem; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px); }
+    .hero-badge { display: inline-block; background: var(--gold); color: var(--brown-text); font-size: 12px; font-weight: 600; padding: 5px 16px; border-radius: 20px; margin-bottom: 1.25rem; letter-spacing: 0.8px; text-transform: uppercase; position: relative; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 64px); font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 0.5rem; position: relative; }
+    .hero h1 span { color: var(--gold); }
+    .hero .tagline { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 0.5rem; position: relative; font-weight: 300; font-style: italic; }
+    .rating-inline { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 1rem 0 2rem; position: relative; flex-wrap: wrap; }
+    .stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 12px 22px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: transform 0.15s, opacity 0.15s; }
+    .btn:hover { opacity: 0.9; }
+    .btn-gold { background: var(--gold); color: var(--brown-text); box-shadow: 0 4px 16px rgba(232,160,32,0.4); }
+    .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.45); }
+    .btn-fb { background: var(--fb); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+
+    /* INFO STRIP */
+    .info-strip { background: var(--terracota-dark); display: flex; justify-content: center; align-items: center; gap: 2rem; padding: 1rem 2rem; flex-wrap: wrap; }
+    .info-pill { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); font-size: 13px; }
+
+    /* HORARIO STRIP */
+    .horario-strip { background: var(--gold); display: flex; justify-content: center; align-items: center; gap: 6px; padding: 0.7rem 2rem; }
+    .horario-strip span { font-size: 14px; font-weight: 600; color: var(--brown-text); }
+
+    /* LAYOUT */
+    .container { max-width: 950px; margin: 0 auto; padding: 3.5rem 2rem; }
+    .section-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 0.4rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--terracota); margin-bottom: 0.5rem; line-height: 1.2; }
+    .section-divider { width: 48px; height: 3px; background: var(--gold); border-radius: 2px; margin-bottom: 2rem; }
+
+    /* MENU LAYOUT */
+    .menu-bg { background: #fff; }
+    .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 640px) { .menu-cols { grid-template-columns: 1fr; } }
+
+    .menu-block { background: var(--cream); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .menu-block-header { padding: 1rem 1.5rem; display: flex; align-items: center; gap: 10px; }
+    .menu-block-header.terracota { background: var(--terracota); }
+    .menu-block-header.pink { background: var(--pink); }
+    .menu-block-header.gold { background: var(--gold-dark); }
+    .menu-block-header.dark { background: var(--terracota-dark); }
+    .menu-block-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #fff; }
+    .menu-block-icon { font-size: 20px; }
+
+    .menu-list { padding: 1rem 1.5rem; }
+    .menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed rgba(123,45,0,0.1); gap: 10px; }
+    .menu-item:last-child { border-bottom: none; }
+    .item-name { font-size: 14px; color: var(--brown-text); font-weight: 500; flex: 1; }
+    .item-sub { font-size: 11px; color: var(--gray-text); font-weight: 400; display: block; }
+    .item-price { font-size: 13px; font-weight: 700; color: var(--terracota); white-space: nowrap; }
+    .price-multi { font-size: 12px; }
+
+    /* GUISOS GRID */
+    .guisos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .guiso-item { padding: 7px 0; border-bottom: 1px dashed rgba(123,45,0,0.1); display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--brown-text); font-weight: 500; }
+    .guiso-item::before { content: '·'; color: var(--gold-dark); font-weight: 700; }
+    @media (max-width: 400px) { .guisos-grid { grid-template-columns: 1fr; } }
+
+    /* WEEKEND BLOCK */
+    .weekend-block { background: linear-gradient(135deg, var(--terracota), var(--pink)); border-radius: 16px; padding: 1.5rem 2rem; color: #fff; margin-top: 2rem; }
+    .weekend-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 0.25rem; }
+    .weekend-sub { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 1.25rem; }
+    .weekend-items { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .weekend-item { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 0.9rem 1.25rem; flex: 1; min-width: 160px; }
+    .weekend-item-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .weekend-item-price { font-size: 13px; color: rgba(255,255,255,0.8); }
+    .weekend-item-price strong { color: var(--gold); font-size: 15px; }
+
+    /* SOCIAL */
+    .social-bg { background: var(--cream); }
+    .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .social-card { border-radius: 14px; padding: 1.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .social-card.fb { background: #EBF3FE; border: 1px solid rgba(24,119,242,0.2); }
+    .social-card.wa { background: #E8F8EE; border: 1px solid rgba(37,211,102,0.2); }
+    .social-card.google { background: #FFF3E0; border: 1px solid rgba(232,160,32,0.3); }
+    .social-icon { font-size: 32px; }
+    .social-name { font-size: 15px; font-weight: 600; color: var(--brown-text); }
+    .social-info { font-size: 12px; color: var(--gray-text); }
+    .social-btn { display: inline-block; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; margin-top: 4px; }
+    .social-btn.fb { background: var(--fb); color: #fff; }
+    .social-btn.wa { background: var(--wa); color: #fff; }
+    .social-btn.google { background: var(--gold); color: var(--brown-text); }
+
+    /* REVIEWS */
+    .reviews-bg { background: #fff; }
+    .reviews-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.25rem; }
+    .fb-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--fb); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .review-card { background: var(--cream); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+    .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .av1 { background: #FDE8CC; color: #7B2D00; } .av2 { background: #D4EDDA; color: #1A5C2A; }
+    .av3 { background: #D0E8F5; color: #0C4472; } .av4 { background: #EBF3FE; color: #1877F2; }
+    .review-name { font-weight: 600; font-size: 13px; color: var(--brown-text); }
+    .review-source { font-size: 11px; color: var(--gray-text); }
+    .review-text { font-size: 13px; color: var(--gray-text); line-height: 1.6; font-style: italic; }
+    .review-text::before { content: '"'; font-size: 26px; color: var(--gold); line-height: 0; vertical-align: -10px; margin-right: 2px; font-family: 'Playfair Display', serif; }
+
+    /* LOCATION */
+    .location-bg { background: var(--terracota); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    @media (max-width: 600px) { .location-grid { grid-template-columns: 1fr; } }
+    .location-info p { color: rgba(255,255,255,0.8); font-size: 14px; margin-bottom: 0.5rem; }
+    .loc-label { color: rgba(255,255,255,0.5); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 4px; }
+    .location-block { margin-bottom: 1.5rem; }
+    .location-actions { display: flex; flex-direction: column; gap: 10px; }
+    .map-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 2rem; text-align: center; }
+    .map-icon { font-size: 48px; margin-bottom: 12px; display: block; }
+    .map-box p { color: rgba(255,255,255,0.75); font-size: 13px; margin-bottom: 1.25rem; line-height: 1.7; }
+
+    /* FOOTER */
+    footer { background: var(--brown-text); color: rgba(255,255,255,0.6); text-align: center; padding: 2rem; font-size: 13px; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); margin-bottom: 0.5rem; }
+    .footer-social { display: flex; justify-content: center; gap: 12px; margin: 1rem 0; flex-wrap: wrap; }
+    .footer-social a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 7px; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .f-fb { background: var(--fb); color: #fff; }
+    .f-wa { background: var(--wa); color: #fff; }
+    .f-plain { color: var(--gold); text-decoration: none; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .hero > * { animation: fadeUp 0.6s ease both; }
+    .hero .hero-badge { animation-delay: 0.1s; } .hero h1 { animation-delay: 0.2s; }
+    .hero .tagline { animation-delay: 0.3s; } .hero .rating-inline { animation-delay: 0.35s; }
+    .hero .hero-actions { animation-delay: 0.45s; }
+    @media (max-width: 540px) { nav .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING -->
+<div class="float-btns">
+  <a href="https://wa.me/523338082290?text=Hola%2C%20quisiera%20hacer%20una%20reservaci%C3%B3n" target="_blank" class="float-btn float-wa" title="WhatsApp">💬</a>
+  <a href="https://www.facebook.com/p/las-Cazuelas-Tlaquepaque-61552348623008/" target="_blank" class="float-btn float-fb" title="Facebook">📘</a>
+  <a href="tel:3338082290" class="float-btn float-call" title="Llamar">📞</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Las Cazuelas</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="https://www.facebook.com/p/las-Cazuelas-Tlaquepaque-61552348623008/" target="_blank" class="nav-fb">📘 Facebook</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Viernes, Sábados y Domingos · Tlaquepaque, Jalisco</div>
+  <h1>Las <span>Cazuelas</span><br>Tlaquepaque</h1>
+  <p class="tagline">Desayunos con sabor tapatío</p>
+  <div class="rating-inline">
+    <span class="stars">★★★★★</span>
+    <span style="font-size:22px;font-weight:600;">4.7</span>
+    <span style="font-size:13px;color:rgba(255,255,255,0.6);">· 4,718 reseñas Google &nbsp;·&nbsp; 5/5 Facebook</span>
+  </div>
+  <div class="hero-actions">
+    <a href="tel:3338082290" class="btn btn-gold">📞 Llamar</a>
+    <a href="https://www.facebook.com/p/las-Cazuelas-Tlaquepaque-61552348623008/" target="_blank" class="btn btn-fb">📘 Facebook</a>
+    <a href="https://wa.me/523338082290?text=Hola%2C%20quisiera%20hacer%20una%20reservaci%C3%B3n" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+    <a href="https://maps.google.com/?q=Emiliano+Zapata+339+Col.+Los+Meseros+Tlaquepaque" target="_blank" class="btn btn-ghost">📍 Cómo llegar</a>
+  </div>
+</section>
+
+<!-- HORARIO STRIP -->
+<div class="horario-strip">
+  <span>🕗 Abierto:</span>
+  <span>Viernes · Sábados · Domingos</span>
+  <span style="opacity:0.5;">|</span>
+  <span>📍 Emiliano Zapata #339, Col. Los Meseros, Tlaquepaque</span>
+  <span style="opacity:0.5;">|</span>
+  <span>📞 33-3808-2290</span>
+</div>
+
+<!-- MENÚ REAL -->
+<section id="menu" class="menu-bg">
+  <div class="container">
+    <div class="section-label">Directo de la cocina</div>
+    <div class="section-title">Nuestro menú</div>
+    <div class="section-divider"></div>
+
+    <div class="menu-cols">
+      <!-- COLUMNA IZQUIERDA -->
+      <div style="display:flex;flex-direction:column;gap:1.5rem;">
+
+        <!-- ANTOJITOS -->
+        <div class="menu-block">
+          <div class="menu-block-header terracota">
+            <span class="menu-block-icon">🫔</span>
+            <span class="menu-block-title">Antojitos</span>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item"><span class="item-name">Gorditas</span><span class="item-price">$30</span></div>
+            <div class="menu-item"><span class="item-name">Tacos</span><span class="item-price">$30</span></div>
+            <div class="menu-item"><span class="item-name">Pellizcadas</span><span class="item-price price-multi">$30 / $55</span></div>
+            <div class="menu-item"><span class="item-name">Quesadillas</span><span class="item-price">$30</span></div>
+            <div class="menu-item">
+              <span class="item-name">Super Pellizcada<span class="item-sub">¼ de masa, c/mantequilla, guisado y queso gratinado</span></span>
+              <span class="item-price">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESAYUNOS -->
+        <div class="menu-block">
+          <div class="menu-block-header pink">
+            <span class="menu-block-icon">🍳</span>
+            <span class="menu-block-title">Desayunos</span>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item">
+              <span class="item-name">Huevos al gusto<span class="item-sub">Jamón, chorizo o mexicana</span></span>
+              <span class="item-price price-multi">$80 / $100</span>
+            </div>
+            <div class="menu-item">
+              <span class="item-name">Chilaquiles<span class="item-sub">Verdes o rojos</span></span>
+              <span class="item-price price-multi">$80 / $100</span>
+            </div>
+            <div class="menu-item"><span class="item-name">Burritos</span><span class="item-price">$45</span></div>
+            <div class="menu-item">
+              <span class="item-name">Molletes<span class="item-sub">Salado y dulce · Lonche / Guisero</span></span>
+              <span class="item-price price-multi">$45 / $30 / $50</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEBIDAS -->
+        <div class="menu-block">
+          <div class="menu-block-header gold">
+            <span class="menu-block-icon">☕</span>
+            <span class="menu-block-title">Bebidas</span>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item"><span class="item-name">Café de olla</span><span class="item-price">$30</span></div>
+            <div class="menu-item"><span class="item-name">Café americano</span><span class="item-price">$30</span></div>
+            <div class="menu-item"><span class="item-name">Refresco</span><span class="item-price">$30</span></div>
+            <div class="menu-item"><span class="item-name">Agua</span><span class="item-price">—</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COLUMNA DERECHA -->
+      <div style="display:flex;flex-direction:column;gap:1.5rem;">
+
+        <!-- GUISOS -->
+        <div class="menu-block">
+          <div class="menu-block-header dark">
+            <span class="menu-block-icon">🍲</span>
+            <span class="menu-block-title">Guisos</span>
+          </div>
+          <div class="menu-list">
+            <div class="guisos-grid">
+              <div class="guiso-item">Chicharrón Seco</div>
+              <div class="guiso-item">Chicharrón Guisado</div>
+              <div class="guiso-item">Rajas c/crema</div>
+              <div class="guiso-item">Champiñones</div>
+              <div class="guiso-item">Frijoles</div>
+              <div class="guiso-item">Costilla c/chile</div>
+              <div class="guiso-item">Papas c/chorizo</div>
+              <div class="guiso-item">Lengua en salsa verde</div>
+              <div class="guiso-item" style="grid-column:1/-1;">Guisado del día</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFO CARD -->
+        <div style="background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.5rem;">
+          <div style="font-size:13px;color:var(--gray-text);line-height:1.8;">
+            <p style="font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--terracota);margin-bottom:8px;">¿Cómo funciona?</p>
+            <p>🫔 Elige tu antojito favorito (gordita, taco, pellizcada, quesadilla...)</p>
+            <p style="margin-top:4px;">🍲 Selecciona el guiso que prefieras de nuestra cazuela</p>
+            <p style="margin-top:4px;">☕ Acompáñalo con un café de olla recién hecho</p>
+            <p style="margin-top:12px;font-weight:600;color:var(--brown-text);">Precios accesibles · Porciones abundantes · Sabor de hogar</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FINES DE SEMANA -->
+    <div class="weekend-block">
+      <div class="weekend-title">🎉 Sábados y Domingos</div>
+      <div class="weekend-sub">Platillos especiales de fin de semana</div>
+      <div class="weekend-items">
+        <div class="weekend-item">
+          <div class="weekend-item-name">🥣 Menudo</div>
+          <div class="weekend-item-price">Chico <strong>$120</strong> · Grande <strong>$140</strong></div>
+        </div>
+        <div class="weekend-item">
+          <div class="weekend-item-name">🍖 Birria de res</div>
+          <div class="weekend-item-price">Chico <strong>$120</strong> · Grande <strong>$140</strong></div>
+        </div>
+        <div class="weekend-item">
+          <div class="weekend-item-name">🧀 Quesabirria</div>
+          <div class="weekend-item-price">Sábados y domingos</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REDES -->
+<section class="social-bg">
+  <div class="container">
+    <div class="section-label">Síguenos</div>
+    <div class="section-title">Encuéntranos en redes</div>
+    <div class="section-divider"></div>
+    <div class="social-grid">
+      <div class="social-card fb">
+        <span class="social-icon">📘</span>
+        <div class="social-name">Facebook</div>
+        <div class="social-info">Fotos, novedades y promociones del restaurante.</div>
+        <div class="social-info" style="font-weight:700;color:#1877F2;">⭐ 5/5 estrellas</div>
+        <a href="https://www.facebook.com/p/las-Cazuelas-Tlaquepaque-61552348623008/" target="_blank" class="social-btn fb">Ver página</a>
+      </div>
+      <div class="social-card wa">
+        <span class="social-icon">💬</span>
+        <div class="social-name">WhatsApp</div>
+        <div class="social-info">Reservaciones y preguntas directas al restaurante.</div>
+        <div class="social-info" style="font-weight:700;color:#1A7C3A;">Respuesta rápida</div>
+        <a href="https://wa.me/523338082290?text=Hola%2C%20quisiera%20hacer%20una%20reservaci%C3%B3n" target="_blank" class="social-btn wa">Escribir</a>
+      </div>
+      <div class="social-card google">
+        <span class="social-icon">🔍</span>
+        <div class="social-name">Google Maps</div>
+        <div class="social-info">Mejor calificado de la zona en Google Maps.</div>
+        <div class="social-info" style="font-weight:700;color:#B87A10;">4.7 ★ · 4,718 reseñas</div>
+        <a href="https://maps.google.com/?q=Las+Cazuelas+Tlaquepaque" target="_blank" class="social-btn google">Ver mapa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="opiniones" class="reviews-bg">
+  <div class="container">
+    <div class="reviews-header">
+      <div><div class="section-label">Lo que dicen</div><div class="section-title">Opiniones</div></div>
+      <a href="https://www.facebook.com/p/las-Cazuelas-Tlaquepaque-61552348623008/" target="_blank" class="fb-badge">📘 Facebook · 5/5 ★</a>
+    </div>
+    <div class="section-divider"></div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-header"><div class="avatar av1">MG</div><div><div class="review-name">María G.</div><div class="review-source">Google · ★★★★★</div></div></div>
+        <div class="review-text">Muy rico, muy buena atención y los precios muy accesibles. Sin duda volvería mil veces."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><div class="avatar av2">CR</div><div><div class="review-name">Carlos R.</div><div class="review-source">Google · ★★★★★</div></div></div>
+        <div class="review-text">Muy ricas las pellizcadas, excelente servicio. Las mejores que he probado en toda la zona."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><div class="avatar av3">LP</div><div><div class="review-name">Laura P.</div><div class="review-source">Google · ★★★★★</div></div></div>
+        <div class="review-text">Buena atención, ambiente familiar y auténtico. Felicidades al equipo por mantener la tradición tapatía."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><div class="avatar av4">FB</div><div><div class="review-name">Reseña Facebook</div><div class="review-source">Facebook · ⭐ 5/5</div></div></div>
+        <div class="review-text">El sabor es casero y auténtico. Pura sazón de abuela. Regreso cada fin de semana."</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="https://www.facebook.com/p/las-Cazuelas-Tlaquepaque-61552348623008/" target="_blank" class="btn btn-fb">📘 Ver todas las opiniones en Facebook</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="ubicacion" class="location-bg">
+  <div class="container">
+    <div class="section-label" style="color:rgba(255,255,255,0.5);">Encuéntranos</div>
+    <div class="section-title" style="color:#fff;">Cómo llegar</div>
+    <div class="section-divider"></div>
+    <div class="location-grid">
+      <div class="location-info">
+        <div class="location-block">
+          <div class="loc-label">Dirección</div>
+          <p>📍 Emiliano Zapata #339, Col. Los Meseros, Tlaquepaque, Jalisco</p>
+        </div>
+        <div class="location-block">
+          <div class="loc-label">Teléfono / Celular</div>
+          <p>📞 <a href="tel:3338082290" style="color:var(--gold);text-decoration:none;font-weight:700;">33-3808-2290</a></p>
+        </div>
+        <div class="location-block">
+          <div class="loc-label">Días de servicio</div>
+          <p>🗓️ Viernes, Sábados y Domingos</p>
+          <p style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:2px;">Consulta horario exacto por teléfono o Facebook</p>
+        </div>
+        <div class="location-actions">
+          <a href="https://maps.google.com/?q=Emiliano+Zapata+339+Col.+Los+Meseros+Tlaquepaque" target="_blank" class="btn btn-gold">📍 Abrir en Google Maps</a>
+          <a href="https://www.facebook.com/p/las-Cazuelas-Tlaquepaque-61552348623008/" target="_blank" class="btn btn-fb">📘 Ver en Facebook</a>
+          <a href="https://wa.me/523338082290?text=Hola%2C%20quisiera%20informaci%C3%B3n" target="_blank" class="btn btn-wa">💬 Escribir por WhatsApp</a>
+        </div>
+      </div>
+      <div class="map-box">
+        <span class="map-icon">🗺️</span>
+        <p><strong style="color:#fff;">Las Cazuelas Tlaquepaque</strong><br>Emiliano Zapata #339<br>Col. Los Meseros<br>San Pedro Tlaquepaque, Jalisco</p>
+        <a href="https://maps.google.com/?q=Emiliano+Zapata+339+Los+Meseros+Tlaquepaque" target="_blank" class="btn btn-ghost">Ver en el mapa →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Las Cazuelas Tlaquepaque</div>
+  <p style="margin-bottom:0.4rem;font-style:italic;">Desayunos con sabor tapatío · Viernes, Sábados y Domingos</p>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/p/las-Cazuelas-Tlaquepaque-61552348623008/" target="_blank" class="f-fb">📘 Facebook</a>
+    <a href="https://wa.me/523338082290" target="_blank" class="f-wa">💬 WhatsApp</a>
+  </div>
+  <p>Emiliano Zapata #339, Col. Los Meseros, Tlaquepaque · <a href="tel:3338082290" class="f-plain">33-3808-2290</a></p>
+  <p style="margin-top:1rem;font-size:11px;opacity:0.35;">© 2026 Las Cazuelas Tlaquepaque · Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
